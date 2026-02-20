@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слънчева система</title>
+    <link rel="icon" type="image/x-icon" href="images/logo.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: #f0f8ff;
+            line-height: 1.6;
+            
+            /* Основен фон */
+            background: #030508;
+            
+            /* Звездички - ЦВЕТНИТЕ звезди първи (за да са отгоре) */
+            background-image: 
+                /* Цветни звезди - ПЪРВИ */
+                radial-gradient(1.8px 1.8px at 95% 45%, #ffd700 100%, transparent),
+                radial-gradient(1.8px 1.8px at 50% 50%, #6ab0ff 100%, transparent),
+                radial-gradient(1.8px 1.8px at 20% 10%, #ff6b9d 100%, transparent),
+                radial-gradient(1.8px 1.8px at 75% 15%, #6affb8 100%, transparent),
+                
+                /* Планетни цветове - ВТОРИ */
+                radial-gradient(ellipse at 15% 25%, rgba(226, 123, 88, 0.15) 0%, transparent 20%),
+                radial-gradient(ellipse at 85% 75%, rgba(106, 176, 255, 0.1) 0%, transparent 25%),
+                
+                /* Ярки звезди - ТРЕТИ */
+                radial-gradient(2px 2px at 12% 15%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 45% 85%, #ffffff 100%, transparent),
+                radial-gradient(2.2px 2.2px at 88% 10%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 30% 60%, #ffffff 100%, transparent),
+                radial-gradient(2px 2px at 70% 40%, #ffffff 100%, transparent),
+                
+                /* Средни звезди - ЧЕТВЪРТИ */
+                radial-gradient(1.5px 1.5px at 25% 40%, #ffffff 90%, transparent),
+                radial-gradient(1.5px 1.5px at 60% 20%, #ffffff 90%, transparent),
+                radial-gradient(1.5px 1.5px at 10% 70%, #ffffff 90%, transparent),
+                radial-gradient(1.5px 1.5px at 85% 65%, #ffffff 90%, transparent),
+                radial-gradient(1.5px 1.5px at 40% 90%, #ffffff 90%, transparent),
+                
+                /* Малки звезди - ПЕТИ */
+                radial-gradient(1px 1px at 75% 65%, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 35% 75%, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 10% 90%, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 90% 30%, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 65% 85%, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 15% 35%, #ffffff 80%, transparent),
+                radial-gradient(1px 1px at 80% 75%, #ffffff 80%, transparent);
+            
+            background-repeat: repeat;
+            
+            /* Размери - същия ред */
+            background-size: 
+                /* Цветни звезди */
+                600px 600px, 550px 550px, 650px 650px, 580px 580px,
+                
+                /* Планети */
+                100% 100%, 100% 100%,
+                
+                /* Ярки звезди */
+                400px 400px, 450px 450px, 500px 500px, 350px 350px, 420px 420px,
+                
+                /* Средни звезди */
+                300px 300px, 350px 350px, 280px 280px, 320px 320px, 370px 370px,
+                
+                /* Малки звезди */
+                200px 200px, 250px 250px, 280px 280px, 220px 220px, 260px 260px, 
+                240px 240px, 270px 270px;
+            
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Хедър */
+        header {
+            background-color: #1a2238;
+            padding: 30px 0;
+            border-bottom: 2px solid #2a3c6d;
+            text-align: center;
+        }
+
+        /* Навигация */
+        .planets-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .planet-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            width: 110px;
+            transition: transform 0.3s;
+        }
+
+        .planet-img-container {
+            width: 100%;
+            height: 105px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            transition: all 0.1s ease;
+            margin-bottom: 5px;
+        }
+
+        .planet-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+            display: block;
+        }
+
+        .planet-name {
+            font-size: 0.9rem;
+            color: #b0c4de;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .planet-link:hover {
+            transform: translateY(-5px);
+        }
+
+        .planet-link:hover .planet-img-container {
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+        }
+
+        .planet-link:hover .planet-name {
+            color: #ffcc00;
+        }
+
+        /* Главно съдържание */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Карти */
+        .card {
+            background-color: #1a2238;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a3c6d;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #2a3c6d;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #6ab0ff;
+            margin: 20px 0 10px;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+            color: #d0e1ff;
+        }
+
+        .atmosphere-visual {
+            display: flex;
+            flex-direction: column-reverse;
+            background: linear-gradient(to top, #4fa4ff, #1a2238, #030508);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 15px;
+            border: 1px solid #2a3c6d;
+        }
+
+        .atmo-layer {
+            padding: 12px;
+            margin: 3px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ffcc00;
+            transition: 0.3s;
+        }
+
+        .atmo-layer:hover { background: rgba(255, 255, 255, 0.15); }
+        .atmo-layer span { display: block; font-weight: bold; color: #ffcc00; }
+        .atmo-layer small { color: #d0e1ff; font-size: 0.8rem; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background-color: #232c47;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffcc00;
+        }
+
+        .info-item h4 {
+            color: #ffcc00;
+            margin-bottom: 8px;
+        }
+
+        .planet-img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #2a3c6d;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #2a3c6d;
+            color: #8aa2d3;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            text-decoration: none;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #ff8c00, #ff6600);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 204, 0, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .logo-img {
+            height: 150px;
+            width: auto;
+            transform: rotate(10deg);
+        }
+
+        /* Списък с планетите като кликаеми елементи */
+        .planet-list {
+            list-style: none;
+            padding: 0;
+        }
+        .planet-list li {
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #2a3c6d;
+            padding-bottom: 8px;
+        }
+        .planet-list a {
+            text-decoration: none;
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+            display: block;
+        }
+        .planet-list a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px #ffaa00;
+        }
+        .planet-list p {
+            margin: 5px 0 0 0;
+            color: #b0c4de;
+            font-size: 0.95rem;
+        }
+
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 5px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            border: 3px solid #436fb5;
+            background: #2a3c6d; 
+        }
+
+        .slider {
+            display:flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+       .slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    background: #2a3c6d;
+    padding: 10px 10px;
+    display: flex;              /* Промяна на слайда във flex контейнер */
+    flex-direction: column;     /* Подрежда елементите вертикално */
+    justify-content: center;    /* Центрира вертикално */
+    align-items: center;        /* Центрира хоризонтално */
+    min-height: 500px;          /* Минимална височина, за да работи центрирането */
+}
+
+.slide img {
+    width: 100%;
+    max-width: 120%;             
+    height: auto;
+    max-height: 400px;          
+    border-radius: 20px;
+    background: transparent;
+    display: block;
+    margin: 0 auto;
+    border: 4px solid #3b6ab3;
+    box-shadow: 0 8px 0 #0f2240;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+
+.slide p {
+    margin-top: 15px;
+    margin-bottom: 10px;   
+            font-size: 1.4rem;
+            color: #2a4d7c;
+            font-weight: bold;
+            background: #ffebc0;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+            border: 2px solid #ffaa33;
+            text-shadow: 1px 1px 0 white;
+            font-family: 'Comic Sans MS', 'Chalkboard', cursive, sans-serif; /* детски шрифт */
+        }
+
+       
+        .slider-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            background: #ffd27f;
+            color: #2d4b7a;
+            border: 3px solid #cc8b3c;
+            font-size: 28px;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            z-index: 10;
+            box-shadow: 0 4px 0 #aa6f3c;
+        }
+
+        .slider-btn:hover {
+            background: #ffbb5c;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        /* Точки за индикация (също стилизирани детски) */
+        .dots {
+            text-align: center;
+            margin: 10px 0 5px 0;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            margin: 0 6px;
+            background: #ffe4b1;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #c57c2a;
+        }
+
+        .dot.active {
+            background: #fba726;
+            box-shadow: 0 0 15px #ffb347;
+            transform: scale(1.2);
+        }
+
+        .dot:hover {
+            background: #ffcf8e;
+        }
+
+        /* премахване на автоматичния текст, който вече не е валиден */
+        .slider-note {
+            text-align: center;
+            color: #ffd78c;
+            font-size: 1rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logo.png" alt="Космически изследовател" class="logo-img">
+                    <h1>Космически изследовател</h1>
+                </a>
+            </div>
+
+            <nav class="planets-nav">
+                <a href="Sun.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/sun.png" alt="Слънце">
+                    </div>
+                    <span class="planet-name">Слънце</span>
+                </a>
+                <a href="mercury.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/merury.png" alt="Меркурий">
+                    </div>
+                    <span class="planet-name">Меркурий</span>
+                </a>
+                <a href="venera.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/venera.png" alt="Венера">
+                    </div>
+                    <span class="planet-name">Венера</span>
+                </a>
+                <a href="Earth.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/earth.png" alt="Земя">
+                    </div>
+                    <span class="planet-name">Земя</span>
+                </a>
+                <a href="Mars.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/mars.png" alt="Марс">
+                    </div>
+                    <span class="planet-name">Марс</span>
+                </a>
+                <a href="Jupiter.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/jupiter.png" alt="Юпитер">
+                    </div>
+                    <span class="planet-name">Юпитер</span>
+                </a>
+                <a href="Saturn.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/saturn.png" alt="Сатурн">
+                    </div>
+                    <span class="planet-name">Сатурн</span>
+                </a>
+                <a href="uranus.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/uranus.png" alt="Уран">
+                    </div>
+                    <span class="planet-name">Уран</span>
+                </a>
+                <a href="neptune.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/neptune.png" alt="Нептун">
+                    </div>
+                    <span class="planet-name">Нептун</span>
+                </a>
+                <a href="about us.html" class="planet-link">
+                    <div class="planet-img-container">
+                        <img src="images/aboutus.png" alt="За нас">
+                    </div>
+                    <span class="planet-name">За нас</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-content">
+            <div class="left-column">
+                <!-- Карта за Слънчева система -->
+                <div class="card">
+                    <h2>Слънчева система</h2>
+                    <p><strong>Слънчевата система</strong> е планетна система, състояща се от централната звезда Слънце и всички естествени космически обекти (планети, техни спътници, астероиди, комети, метеороиди), които се движат около нея под въздействието на гравитацията. Тя се е формирала преди около <strong>4,6 милиарда години</strong> от гравитационния колапс на гигантски молекулен облак.</p>
+                    
+                    <h3>Основни характеристики:</h3>
+                    <ul style="color:#d0e1ff; margin-left:20px;">
+                        <li><strong>Възраст:</strong> ~4,568 милиарда години</li>
+                        <li><strong>Брой планети:</strong> 8 (Меркурий, Венера, Земя, Марс, Юпитер, Сатурн, Уран, Нептун)</li>
+                        <li><strong>Брой планети-джуджета:</strong> 5 (Церера, Плутон, Ерида, Макемаке, Хаумеа)</li>
+                        <li><strong>Брой естествени спътници:</strong> над 600 (към 2025 г.)</li>
+                        <li><strong>Брой астероиди:</strong> милиони (главният пояс е между Марс и Юпитер)</li>
+                        <li><strong>Граница на системата:</strong> Облак на Оорт (на около 1 светлинна година)</li>
+                    </ul>
+                    
+                    <img src="images/solarsystem.png" alt="Слънчева система - илюстрация" class="planet-img" style="margin-top:20px;">
+                </div>
+
+                <!-- СЛАЙДЕР С ДЕТСКИ РИСУНКИ (само със стрелки) -->
+                <div class="card" style="padding: 15px;">
+                    <h2>Детски макети на планети</h2>
+                    <div class="slider-container">
+                        <div class="slider" id="slider">
+                            <!-- Слайдове с детски рисунки (използваме същите изображения, но с ново име и стил) -->
+                            <div class="slide">
+                                <img src="images/kid1.png" alt="Детска рисунка на Слънце">
+                                <p>Иван на 8 години</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/kid2.png" alt="Детска рисунка на Меркурий">
+                                <p>Еми на 7 години</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/kid9.jpg" alt="Даяна, Ангел, Елинор и Теодор">
+                                <p>Даяна, Ангел, Елинор и Теодор</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/kid8.png" alt="Симона">
+                                <p>Симона</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/kid5.png" alt="Детска рисунка на Марс">
+                                <p>Рисунка на Марс</p>
+                            </div>
+                            <div class="slide">
+                                <img src="images/kid7.png" alt="Рустислава">
+                                <p>Рустислава</p>
+                            </div>
+                         
+                        </div>
+
+                        <!-- Бутони само за ръчно управление -->
+                        <button class="slider-btn prev" id="prevBtn">&#10094;</button>
+                        <button class="slider-btn next" id="nextBtn">&#10095;</button>
+
+                        <!-- Точки за избор на слайд -->
+                        <div class="dots" id="dotsContainer"></div>
+                    </div>
+                    <div class="slider-note">⭐ Разгледай рисунките на децата от 4 клас!</div>
+                </div>
+
+                <!-- Карта за Галактика -->
+                <div class="card">
+                    <h2>Какво е галактика?</h2>
+                    <p>Галактиката е огромна система от звезди, звезден остатък, междузвезден газ, прах и тъмна материя, свързани заедно чрез гравитация. Слънчевата система се намира в галактиката Млечен път.</p>
+                    
+                    <h3>Видове галактики</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h4>Спирални</h4>
+                            <p>Имат централна изпъкналост и спирални ръце. Млечният път е спирална галактика.</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>Елиптични</h4>
+                            <p>Сферични или елипсовидни, съдържат по-стари звезди и малко междузвезден материал.</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>Неправилни</h4>
+                            <p>Нямат определена форма, често са резултат от гравитационни взаимодействия.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card">
+                    <h2>Планетите от Слънчевата система</h2>
+                    <ul class="planet-list">
+                        <li>
+                            <a href="mercury.html">☿ Меркурий</a>
+                            <p>Най-близката до Слънцето планета. През деня повърхността достига 430°C, а през нощта пада до -180°C.</p>
+                        </li>
+                        <li>
+                            <a href="venera.html">♀ Венера</a>
+                            <p>Най-горещата планета (над 460°C) заради плътната атмосфера от въглероден диоксид. Наричат я „Вечерница“.</p>
+                        </li>
+                        <li>
+                            <a href="Earth.html">⊕ Земя</a>
+                            <p>Нашият дом. Единствената известна планета с живот и течна вода на повърхността.</p>
+                        </li>
+                        <li>
+                            <a href="Mars.html">♂ Марс</a>
+                            <p>„Червената планета“ – има най-високия вулкан в Слънчевата система (Олимп, 22 км).</p>
+                        </li>
+                        <li>
+                            <a href="Jupiter.html">♃ Юпитер</a>
+                            <p>Най-голямата планета – 318 пъти по-масивна от Земята. Има над 95 луни и Голямото червено петно.</p>
+                        </li>
+                        <li>
+                            <a href="Saturn.html">♄ Сатурн</a>
+                            <p>Известен с впечатляващите си пръстени от лед и прах. Плътността му е по-малка от тази на водата.</p>
+                        </li>
+                        <li>
+                            <a href="uranus.html">♅ Уран</a>
+                            <p>Газов гигант, който се върти „настрани“ – оста му е наклонена 98°. Има 27 известни спътника.</p>
+                        </li>
+                        <li>
+                            <a href="neptune.html">♆ Нептун</a>
+                            <p>Най-отдалечената планета. Вятърът там достига 2000 км/ч – най-бързият в Слънчевата система.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>Бързи факти</h2>
+                    <p><strong>Слънчевата система</strong> е на около 4.6 милиарда години.</p>
+                    <p><strong>Меркурий</strong> е най-малката планета, но има най-голяма плътност след Земята.</p>
+                    <p><strong>Юпитер</strong> е толкова голям, че в него биха се побрали всички други планети.</p>
+                    <p><strong>Сатурн</strong> е най-леката планета - би плавал във вода, ако има достатъчно голям океан.</p>
+                    <p><strong>Слънцето</strong> съдържа 99.86% от масата на цялата система.</p>
+                </div>
+
+                <!-- Допълнителна картинка/инфо -->
+                <div class="card">
+                    <h3>🌌 Интересно</h3>
+                    <p>Знаете ли, че броят на звездите във Вселената е по-голям от броя на песъчинките на всички плажове на Земята?</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container">
+        <p> &copy; Продуктът е предназначен за участие в Националната олимпиада по информационни технологии, СУ "Христо Ботев", град Тутракан, 2026 година</p>
+    </footer>
+
+    <!-- JavaScript за слайдера (само ръчно управление) -->
+    <script>
+        (function() {
+            const slider = document.getElementById('slider');
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dotsContainer = document.getElementById('dotsContainer');
+
+            if (!slider || slides.length === 0) return;
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+
+            // Създаване на точки (dots)
+            function createDots() {
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    dot.dataset.index = i;
+                    dot.addEventListener('click', function() {
+                        goToSlide(parseInt(this.dataset.index));
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+                updateDots();
+            }
+
+            // Актуализиране на активната точка
+            function updateDots() {
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            // Отиване на конкретен слайд
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                currentIndex = index;
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+                updateDots();
+            }
+
+            // Следващ слайд
+            function nextSlide() {
+                goToSlide(currentIndex + 1);
+            }
+
+            // Предишен слайд
+            function prevSlide() {
+                goToSlide(currentIndex - 1);
+            }
+
+            // Събития за бутоните (само ръчно - без автоматично)
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Инициализация
+            createDots();
+            goToSlide(0); // стартира от първия слайд
+        })();
+    </script>
+</body>
+</html>
